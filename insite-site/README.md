@@ -14,6 +14,8 @@ GitHub  ──push──▶  Railway  ──serves──▶  insiteintegrativewe
                       └──▶ Airtable   (Appointments table)
 ```
 
+Online booking runs through **Boulevard**. The Book and Request buttons open Boulevard's booking widget instead of the form. See [Booking (Boulevard)](#booking-boulevard).
+
 ---
 
 ## 1. Local development
@@ -144,7 +146,7 @@ insite-site/
 │   ├── services.html, optimize.html, about.html, anesthesia.html, contact.html, privacy.html, 404.html
 │   ├── lab/                ← Wellness Lab: index, breathe, compass, reflexology, aroma, kitchen, surgery-ready
 │   ├── css/site.css        ← the whole design system
-│   ├── js/site.js          ← nav, scroll reveals, particles, parallax
+│   ├── js/site.js          ← nav, scroll reveals, particles, parallax, Boulevard Book buttons
 │   ├── img/, video/        ← Higgsfield-generated imagery and hero loops
 │   └── robots.txt, sitemap.xml
 ├── server.js               ← Express: renders pages with partials + handles POST /api/appointment
@@ -158,6 +160,16 @@ replacing `<!-- @head -->`, `<!-- @header -->` and `<!-- @footer -->` with the f
 Edit the nav or footer once in `partials/` and every page picks it up. Run `npm run dev` to preview at http://localhost:3000.
 
 To add Dr. Thompson's headshot, drop it at `public/img/dr-thompson.jpg` and swap the commented `<img>` in `about.html`.
+
+## Booking (Boulevard)
+
+- The Boulevard snippet is in `partials/head.html`, so every page loads it.
+- Any link with a `data-book` attribute opens the Boulevard widget. If Boulevard hasn't loaded, the link goes to its `/contact` URL.
+- To make a button open a specific Boulevard service, add a line to the `BLVD` map in `public/js/site.js`. The key is the link's `?service=` value. The value is the service's `#/cart/menu/...` hash from the widget at https://www.joinblvd.com/b/insiteintegrativewellness/widget.
+- Buttons with no match open Boulevard's service menu.
+- After changing `site.js`, bump `?v=` on the `site.js` tag in `partials/footer.html`.
+
+`COHERENCY.md` in the repo root has the current service map and Boulevard's quirks.
 
 ## Security notes
 
