@@ -32,10 +32,24 @@
   });
 
   // Book buttons open the Boulevard widget; if it hasn't loaded, the link falls back to /contact.
+  // A link's ?service= opens that Boulevard service when it's listed here (path = the widget's #hash);
+  // unlisted services open Boulevard's full menu. Add a line as services are added in Boulevard.
+  var BLVD = {
+    'Reiki & Healing Touch': '/cart/menu/Virtual%20Appointmenst/s_140217bf-cda3-43d0-b0c7-55f2e15592a2'
+  };
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-book]');
     if (!a || !window.blvd) return;
-    try { blvd.openBookingWidget(); e.preventDefault(); } catch (_) {}
+    var svc = BLVD[new URL(a.href).searchParams.get('service')], opts = {};
+    // Boulevard resumes its last screen, so unlisted services ask for the menu explicitly
+    // (new visitors still see the Individual/Group choice first, since visitType isn't sent).
+    var path = svc || '/cart/menu';
+    if (path !== blvd.urlParams.path) { // only reload the widget when the target changes
+      opts.urlParams = { path: path };
+      // visitType skips Boulevard's Individual/Group screen, which otherwise ignores path for new visitors
+      if (svc) opts.urlParams.visitType = 'SELF_VISIT_DIRECT'; else delete blvd.urlParams.visitType;
+    }
+    try { blvd.openBookingWidget(opts); e.preventDefault(); } catch (_) {}
   });
 
   // cursor-follow gold edge on cards
