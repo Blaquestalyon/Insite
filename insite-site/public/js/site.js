@@ -31,6 +31,13 @@
     if (a) try { sessionStorage.setItem('insite-note', a.dataset.note); } catch (_) {}
   });
 
+  // Book buttons open the Boulevard widget; if it hasn't loaded, the link falls back to /contact.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-book]');
+    if (!a || !window.blvd) return;
+    try { blvd.openBookingWidget(); e.preventDefault(); } catch (_) {}
+  });
+
   // cursor-follow gold edge on cards
   document.addEventListener('pointermove', function (e) {
     var c = e.target.closest && e.target.closest('.card');

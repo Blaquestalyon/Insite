@@ -8,3 +8,23 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css?v=2">
+<!-- Boulevard Self-Booking overlay -->
+<script>
+  (function (a) {
+    var b = {
+      businessId: 'b9c70d90-a932-4686-9959-24a11a71b26b',
+    };
+
+    var c = a.createElement('script');
+    var d = a.querySelector('script');
+
+    c.src = 'https://static.joinboulevard.com/injector.min.js';
+    c.async = true;
+    c.onload = function () {
+      blvd.init(b);
+    };
+
+    d.parentNode.insertBefore(c, d);
+  })(document);
+</script>
+<!-- End Boulevard Self-Booking overlay -->
