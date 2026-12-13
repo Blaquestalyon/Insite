@@ -21,6 +21,7 @@ Live client site for Dr. Janelle Thompson, DNAP, CRNA. Houston and Laredo, TX.
 | 2026-11-30 | #4 | Boulevard booking widget; 18 Book/Request buttons open it |
 | 2026-11-30 | #5 | Book buttons open the matching Boulevard service when one exists |
 | 2026-12-13 | #7 | Terms of Service page (`/terms`) with the cancellation policy; footer link |
+| 2026-12-13 | #8 | Full Terms of Service on `/terms`; the cancellation policy text is unchanged. Live before legal review; the legal team edits in place |
 
 ## Boulevard booking
 
