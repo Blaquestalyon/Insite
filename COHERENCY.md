@@ -23,6 +23,7 @@ Live client site for Dr. Janelle Thompson, DNAP, CRNA. Houston and Laredo, TX.
 | 2026-12-13 | #7 | Terms of Service page (`/terms`) with the cancellation policy; footer link |
 | 2026-12-13 | #8 | Full Terms of Service on `/terms`; the cancellation policy text is unchanged. Live before legal review; the legal team edits in place |
 | 2026-12-24 | #9 | Vertical spacing sweep, all pages and screen sizes. Section spacing is set once, by `--sec` in `site.css`; do not add per-page section padding. `site.css` changes need a `?v=` bump in `partials/head.html` |
+| 2026-12-24 | #10 | Menu "Book a Visit" button: dark readable text everywhere, pill shape and centered text in the phone menu |
 
 ## Boulevard booking
 
