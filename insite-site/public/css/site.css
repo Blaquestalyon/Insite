@@ -123,6 +123,7 @@ a.card:hover .more::after{transform:translateX(6px)}
 .nav-links>li>a{display:block;white-space:nowrap;padding:10px 14px;text-decoration:none;color:var(--text);font-size:.84rem;letter-spacing:.14em;text-transform:uppercase;font-weight:400;border-radius:999px;transition:color .25s,background .25s}
 .nav-links>li>a:hover,.nav-links a[aria-current="page"]{color:var(--gold-hi)}
 .nav-links a[aria-current="page"]{background:rgba(226,178,90,.08)}
+.nav-links>li>a.btn-gold{color:#1c1406;background:var(--gold-grad);font-weight:500;border-radius:999px;text-align:center} /* the nav link styles would otherwise win */
 .has-menu{position:relative}
 .submenu{position:absolute;top:100%;left:50%;translate:-50% 8px;min-width:280px;list-style:none;padding:10px;background:rgba(8,30,30,.96);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);opacity:0;visibility:hidden;transition:.3s var(--ease)}
 .has-menu:hover .submenu,.has-menu:focus-within .submenu{opacity:1;visibility:visible;translate:-50% 0}
